@@ -1,0 +1,143 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: "Yu Gothic", "Meiryo", Arial, sans-serif;
+    color: #111111;
+}
+
+.learning-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 14px;
+    background: linear-gradient(#d9f2fc 0%, #75c4e8 100%);
+}
+
+.learning-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(240px, 1fr);
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.learning-box,
+.result-message {
+    margin: 0;
+    border: 2px solid #183644;
+    background: rgba(255, 255, 255, 0.94);
+    white-space: pre-wrap;
+}
+
+.learning-box {
+    padding: 12px;
+    font-size: clamp(16px, 1.8vw, 24px);
+}
+
+.today-word-box,
+.result-message {
+    min-height: 66px;
+}
+
+.today-word-box {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+}
+
+.result-message {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    font-size: clamp(14px, 1.45vw, 20px);
+    font-weight: 700;
+}
+
+.result-message.success {
+    color: #138537;
+}
+
+.result-message.error {
+    color: #c62828;
+}
+
+.english-box {
+    min-height: 32vh;
+    margin-bottom: 16px;
+}
+
+.quiz-box {
+    min-height: 48px;
+    margin-bottom: 12px;
+}
+
+.translation-box {
+    min-height: 32vh;
+    margin-bottom: 12px;
+}
+
+.action-button {
+    min-width: 150px;
+    padding: 10px 25px;
+    border: 2px solid #9b421c;
+    background: #ef7533;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.action-button:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
+
+.action-button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.translation-button {
+    display: block;
+    margin: 0 auto;
+}
+
+.navigation-buttons {
+    display: flex;
+    justify-content: center;
+    gap: clamp(70px, 15vw, 220px);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 700px) {
+    .learning-page {
+        padding: 8px;
+    }
+
+    .learning-header {
+        grid-template-columns: 1fr;
+    }
+
+    .english-box,
+    .translation-box {
+        min-height: 25vh;
+    }
+
+    .navigation-buttons {
+        gap: 20px;
+    }
+
+    .action-button {
+        min-width: 120px;
+    }
+}

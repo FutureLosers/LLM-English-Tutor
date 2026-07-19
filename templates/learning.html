@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Learning</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/Learning.css') }}"
+    >
+</head>
+
+<body>
+    <main class="learning-page">
+        <div class="learning-header">
+            <section
+                id="learning-today-word"
+                class="learning-box today-word-box"
+            ></section>
+
+            <p
+                id="learning-result-message"
+                class="result-message"
+                aria-live="polite"
+            ></p>
+        </div>
+
+        <section
+            id="learning-english"
+            class="learning-box english-box"
+        ></section>
+
+        <section
+            id="learning-quiz"
+            class="learning-box quiz-box"
+        ></section>
+
+        <section
+            id="learning-translation"
+            class="learning-box translation-box"
+            hidden
+        ></section>
+
+        <button
+            id="translation-button"
+            class="action-button translation-button"
+            type="button"
+        >
+            Translation
+        </button>
+
+        <div
+            id="navigation-buttons"
+            class="navigation-buttons"
+            hidden
+        >
+            <button
+                id="replay-button"
+                class="action-button"
+                type="button"
+            >
+                Replay
+            </button>
+
+            <button
+                id="back-button"
+                class="action-button"
+                type="button"
+            >
+                Back
+            </button>
+        </div>
+    </main>
+
+    <script
+        src="{{ url_for('static', filename='js/Learning.js') }}"
+    ></script>
+</body>
+</html>

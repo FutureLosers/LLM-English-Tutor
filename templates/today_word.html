@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>今日の一言</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='css/TodayWord.css'
+        ) }}"
+    >
+</head>
+
+<body>
+    <main
+        id="today-word-page"
+        class="today-word-page"
+    >
+        <button
+            id="today-word-button"
+            class="today-word-button"
+            type="button"
+            aria-label="今日の一言を開く"
+        >
+            今日の一言
+        </button>
+
+        <p
+            id="partial-error-message"
+            class="partial-error-message"
+            aria-live="polite"
+        ></p>
+    </main>
+
+    <script
+        src="{{ url_for(
+            'static',
+            filename='js/TodayWord.js'
+        ) }}"
+    ></script>
+</body>
+</html>

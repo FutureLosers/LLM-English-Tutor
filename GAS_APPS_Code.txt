@@ -1,0 +1,78 @@
+function doPost(e) {
+  try {
+    const sheet = SpreadsheetApp
+      .getActiveSpreadsheet()
+      .getSheetByName("data");
+
+    if (sheet === null) {
+      throw new Error("dataシートが見つかりません");
+    }
+
+    if (!e || !e.postData || !e.postData.contents) {
+      throw new Error("POSTデータがありません");
+    }
+
+    const data = JSON.parse(e.postData.contents);
+
+    const requiredKeys = [
+      "today_word",
+      "english",
+      "quiz",
+      "translation",
+      "keyword"
+    ];
+
+    for (const key of requiredKeys) {
+      if (!(key in data)) {
+        throw new Error(`必要な項目がありません: ${key}`);
+      }
+    }
+
+    const lastRow = sheet.getLastRow();
+
+    // 1行目を見出しとするため、次の番号は行数と同じになる
+    const nextNo = Math.max(1, lastRow);
+
+    sheet.appendRow([
+      nextNo,
+      new Date(),
+      data.today_word,
+      data.english,
+      data.quiz,
+      data.translation,
+      formatKeyword(data.keyword)
+    ]);
+
+    return createJsonResponse({
+      status: "success",
+      message: "スプレッドシートへ保存しました",
+      no: nextNo
+    });
+
+  } catch (error) {
+    return createJsonResponse({
+      status: "error",
+      message: error.message
+    });
+  }
+}
+
+
+function formatKeyword(keyword) {
+  if (keyword === null || keyword === undefined) {
+    return "";
+  }
+
+  if (typeof keyword === "object") {
+    return JSON.stringify(keyword);
+  }
+
+  return String(keyword);
+}
+
+
+function createJsonResponse(result) {
+  return ContentService
+    .createTextOutput(JSON.stringify(result))
+    .setMimeType(ContentService.MimeType.JSON);
+}
